@@ -1,0 +1,37 @@
+name: Run FireFlink Suite
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  run-suite:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Execute FireFlink Suite API
+        run: |
+          curl --location 'https://app.v3.fireflink.com/dashboardexecution/optimize/v3/public/cicd/default-machine' \
+          --header 'Content-Type: application/json' \
+          --data '{
+            "suiteId": "SUITE_fe74303c-8eac-4d06-9718-61f1e1b5abef",
+            "waitConfig": {
+              "captureScreenshots": "failedSteps",
+              "captureVideos": "notCapture",
+              "delayBetweenSteps": "2",
+              "delayBetweenStepsUnit": "Seconds",
+              "explicitWait": "20",
+              "explicitWaitUnit": "Seconds",
+              "implicitWait": "20",
+              "implicitWaitUnit": "Seconds",
+              "terminateScriptIfTakesMoreTime": "6",
+              "terminateScriptUnit": "Minutes",
+              "terminateSuiteIfTakesMoreTime": "2",
+              "terminateSuiteUnit": "Hours"
+            },
+            "licenseId": "LIC26219",
+            "accessToken": "PASTE_YOUR_TOKEN_HERE",
+            "projectId": "PJT1519"
+          }'
